@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Your Octave Experience · G2 Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base:       #09081a;
+    --bg-surface:    #0f0d2a;
+    --bg-elevated:   #161435;
+    --purple:        #6d5aff;
+    --purple-light:  #8b7bff;
+    --purple-dim:    rgba(109,90,255,0.13);
+    --cyan:          #02fcf1;
+    --cyan-dim:      rgba(2,252,241,0.09);
+    --pink:          #ff1c8b;
+    --gold:          #f8d85c;
+    --indigo-dark:   #1d154a;
+    --text-primary:  #ffffff;
+    --text-secondary:#b0aecf;
+    --text-tertiary: #6b6890;
+    --border:        rgba(255,255,255,0.07);
+    --border-md:     rgba(255,255,255,0.11);
+    --border-accent: rgba(109,90,255,0.28);
+    --grad-brand:    linear-gradient(135deg, #6d5aff 0%, #a02bfe 55%, #ff1c8b 100%);
+    --grad-outer:    linear-gradient(90deg, #02fcf1, #a02bfe);
+    --grad-inner:    linear-gradient(90deg, #f8d85c, #ff1c8b);
+    --font-display:  'Plus Jakarta Sans', sans-serif;
+    --font-body:     'Inter', system-ui, sans-serif;
+    --radius-md:     12px;
+    --radius-lg:     16px;
+    --radius-xl:     24px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(ellipse at 50% -5%, rgba(109,90,255,0.2) 0%, transparent 58%),
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrapper {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    padding: 28px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-link {
+    display: block;
+    text-decoration: none;
+    line-height: 0;
+  }
+  .logo-svg {
+    height: 28px;
+    width: auto;
+  }
+  .nav-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    border: 1px solid var(--border);
+    padding: 5px 13px;
+    border-radius: 100px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 0 68px;
+    text-align: center;
+  }
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--purple-dim);
+    border: 1px solid var(--border-accent);
+    border-radius: 100px;
+    padding: 7px 16px;
+    margin-bottom: 36px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--purple-light);
+    animation: fadeUp 0.5s ease both;
+  }
+  .chip-pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 66px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 22px;
+    animation: fadeUp 0.5s 0.08s ease both;
+  }
+  .grad-text {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 48px;
+    animation: fadeUp 0.5s 0.16s ease both;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 0.5s 0.24s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--grad-brand);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    padding: 17px 38px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 28px rgba(109,90,255,0.45);
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(109,90,255,0.6);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-arrow { font-size: 18px; transition: transform 0.2s ease; }
+  .btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+  .cta-note {
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* ─── SOCIAL PROOF ─── */
+  .proof-row {
+    margin-top: 56px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .proof-label {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .proof-pills {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .pill-icon { font-size: 14px; }
+  .pill strong { color: var(--text-primary); font-weight: 500; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    margin: 72px 0;
+    border: none;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+  }
+  .divider::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; transform: translateX(-50%);
+    width: 120px; height: 1px;
+    background: var(--grad-outer);
+    opacity: 0.5;
+  }
+
+  /* ─── SECTION ─── */
+  .section-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--cyan);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 44px;
+    color: var(--text-primary);
+  }
+
+  /* ─── PROMPT CARDS ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
+  }
+  .card-icon-ring {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+    background: var(--purple-dim);
+    border: 1px solid var(--border-accent);
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 600px) { .testimonials { grid-template-columns: 1fr; } }
+
+  .tcard {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.2s;
+  }
+  .tcard:hover { border-color: var(--border-accent); }
+  .tcard::before {
+    content: '"';
+    position: absolute;
+    top: 8px; right: 16px;
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 800;
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.18;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tcard-text {
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .tcard-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--grad-brand);
+    display: grid; place-items: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .author-role {
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+
+  /* ─── BOTTOM CTA ─── */
+  .bottom-cta { padding: 72px 0 96px; }
+  .cta-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 64px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+  .cta-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 360px; height: 1px;
+    background: var(--grad-outer);
+    opacity: 0.5;
+  }
+  .cta-card-glow {
+    position: absolute;
+    top: -40%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(109,90,255,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .cta-card p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 440px;
+    margin: 0 auto 36px;
+    line-height: 1.65;
+    position: relative; z-index: 1;
+  }
+  .cta-card .btn-primary { position: relative; z-index: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  footer a {
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  footer a:hover { color: var(--purple-light); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  @media (max-width: 580px) {
+    .hero { padding: 56px 0 48px; }
+    .cta-card { padding: 40px 24px; }
+    .nav-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://www.octavehq.com" class="logo-link" target="_blank" rel="noopener" aria-label="Octave">
+      <svg class="logo-svg" version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332">
+        <defs>
+          <linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(331.08,0,0,331.094,1.654,166.256)">
+            <stop offset="0" stop-color="#02fcf1"/><stop offset="1" stop-color="#a02bfe"/>
+          </linearGradient>
+          <linearGradient id="g2" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(280.145,0,0,280.158,26.377,166.256)">
+            <stop offset="0" stop-color="#15e4f3"/><stop offset="1" stop-color="#a22aff"/>
+          </linearGradient>
+          <linearGradient id="g3" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(272.701,0,0,272.713,29.743,166.256)">
+            <stop offset="0" stop-color="#f8d85c"/><stop offset="1" stop-color="#ff1c8b"/>
+          </linearGradient>
+          <linearGradient id="g4" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(146.439,0,0,146.446,93.23,166.256)">
+            <stop offset="0" stop-color="#f8d15d"/><stop offset="1" stop-color="#ff1c8b"/>
+          </linearGradient>
+        </defs>
+        <style>.s0{fill:url(#g1)}.s1{fill:url(#g2)}.s2{fill:#1d154a}.s3{fill:url(#g3)}.s4{fill:url(#g4)}.s5{fill:#fff}</style>
+        <path fill-rule="evenodd" class="s0" d="m166.4 331.8c-91.5 0-165.5-74-165.5-165.5 0-91.6 74-165.6 165.5-165.6 91.6 0 165.6 74 165.6 165.6 0 91.5-74 165.5-165.6 165.5z"/>
+        <path fill-rule="evenodd" class="s1" d="m166.4 306.3c-77.4 0-140-62.6-140-140 0-77.5 62.6-140.1 140-140.1 77.5 0 140.1 62.6 140.1 140.1 0 77.4-62.6 140-140.1 140z"/>
+        <path fill-rule="evenodd" class="s2" d="m166.4 284c-65.1 0-117.7-52.6-117.7-117.7 0-65.2 52.6-117.8 117.7-117.8 65.2 0 117.8 52.6 117.8 117.8 0 65.1-52.6 117.7-117.8 117.7z"/>
+        <path fill-rule="evenodd" class="s3" d="m166.4 261.8c-52.8 0-95.5-42.7-95.5-95.5 0-52.9 42.7-95.6 95.5-95.6 52.9 0 95.6 42.7 95.6 95.6 0 52.8-42.7 95.5-95.6 95.5z"/>
+        <path fill-rule="evenodd" class="s4" d="m166.4 239.5c-40.4 0-73.2-32.8-73.2-73.2 0-40.5 32.8-73.3 73.2-73.3 40.5 0 73.3 32.8 73.3 73.3 0 40.4-32.8 73.2-73.3 73.2z"/>
+        <path fill-rule="evenodd" class="s2" d="m166.4 214c-26.4 0-47.7-21.3-47.7-47.7 0-26.5 21.3-47.8 47.7-47.8 26.5 0 47.8 21.3 47.8 47.8 0 26.4-21.3 47.7-47.8 47.7z"/>
+        <path class="s5" d="m164.4 145.5c0.8-1.6 3.3-1.6 4.1 0 1.7 3.6 4.4 8.4 7.3 11.4 3 2.9 7.8 5.6 11.4 7.3 1.7 0.8 1.7 3.3 0 4.1-3.6 1.7-8.4 4.4-11.4 7.3-2.9 3-5.6 7.8-7.3 11.4-0.8 1.7-3.3 1.7-4.1 0-1.7-3.6-4.4-8.4-7.3-11.4-3-2.9-7.8-5.6-11.4-7.3-1.7-0.8-1.7-3.3 0-4.1 3.6-1.7 8.4-4.4 11.4-7.3 2.9-3 5.6-7.8 7.3-11.4z"/>
+        <path class="s5" d="m491.3 231.1c37.2 0 60.4-24.9 60.4-64.8v-0.2c0-39.8-23.2-64.7-60.4-64.7-37.1 0-60.5 24.9-60.5 64.7v0.2c0 39.9 23.2 64.8 60.5 64.8zm0-22.2c-20.6 0-33.7-16.4-33.7-42.6v-0.2c0-26.2 13.2-42.5 33.7-42.5 20.6 0 33.7 16.4 33.7 42.5v0.2c0 26-12.9 42.6-33.7 42.6z"/>
+        <path class="s5" d="m609.1 230.8c24.8 0 40.9-15.4 42.1-35.7v-0.6h-23.6l-0.1 0.8c-1.8 9.4-8.1 15.6-18.3 15.6-12.5 0-20.3-10.3-20.3-28.5v-0.1c0-17.8 7.8-28.5 20.2-28.5 10.6 0 16.7 6.8 18.3 15.6l0.2 0.8h23.5v-0.6c-1-20.2-17-35.7-42.3-35.7-27.9 0-45.7 18.5-45.7 48.3v0.1c0 30 17.6 48.5 46 48.5z"/>
+        <path class="s5" d="m700.4 230.8c5.3 0 9.4-0.5 12.3-0.9v-18.6c-1.6 0.2-3.2 0.4-5.5 0.4-7.6 0-11.5-2.9-11.5-11.6v-45.2h17v-19.1h-17v-22.7h-25.7v22.7h-12.9v19.1h12.9v48c0 19.9 9.8 27.9 30.4 27.9z"/>
+        <path class="s5" d="m753.5 230.4c12.3 0 22.2-5.8 27.5-15.4h0.5v13.9h25.3v-63.8c0-18.8-15.5-31.2-39.6-31.2-24.5 0-39.3 12.3-40.7 29.5l-0.1 1.1h23.2l0.2-0.8c1.2-6 6.9-10.4 16.4-10.4 9.9 0 15.3 5.1 15.3 13.3v5.8l-23 1.4c-23.1 1.4-36.3 11.3-36.3 28.3v0.2c0 16.4 12.6 28.1 31.3 28.1zm-6.2-29.4v-0.2c0-6.6 5.2-10.8 15-11.4l19.2-1.2v6.7c0 9.7-8.4 17-19.7 17-8.8 0-14.5-4.1-14.5-10.9z"/>
+        <path class="s5" d="m847.3 228.9h28.6l32-93.1h-26.5l-19.2 70.7h-0.5l-19.5-70.7h-27.1z"/>
+        <path class="s5" d="m955.8 230.8c26.6 0 39.4-15.7 42.3-29.4l0.3-1h-23.3l-0.2 0.6c-1.8 5.2-8.1 10.9-18.6 10.9-12.9 0-21-8.7-21.2-23.5h64.1v-7.9c0-28.1-17.2-46.6-44.4-46.6-27.3 0-44.8 18.9-44.8 48.6 0 29.8 17.3 48.3 45.8 48.3zm-0.6-78c10.5 0 18.1 6.7 19.6 19.6h-39.5c1.7-12.6 9.5-19.6 19.9-19.6z"/>
+      </svg>
+    </a>
+    <span class="nav-label">Customer Review Program</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-chip">
+      <span class="chip-pulse"></span>
+      Non-incentivized · G2 Review Campaign
+    </div>
+
+    <h1>Your experience<br>is the <span class="grad-text">signal.</span></h1>
+
+    <p class="hero-sub">
+      You've built with Octave. Help other GTM teams find the context engine they've been missing — share your honest experience on G2.
+    </p>
+
+    <div class="cta-group">
+      <a href="https://www.g2.com/contributor/normal-review-landing-page-57f4c396-f8a3-4be8-a43f-155fb1b298e3"
+         target="_blank" rel="noopener" class="btn-primary">
+        Leave a Review on G2
+        <span class="btn-arrow">→</span>
+      </a>
+      <p class="cta-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.45">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+        </svg>
+        Takes 3–5 minutes. No incentive offered — just your honest take.
+      </p>
+    </div>
+
+    <div class="proof-row">
+      <p class="proof-label">Used by 5,000+ GTM teams worldwide</p>
+      <div class="proof-pills">
+        <div class="pill">
+          <span class="pill-icon">⭐</span>
+          <span><strong>5.0</strong> on G2</span>
+        </div>
+        <div class="pill">
+          <span class="pill-icon">🏢</span>
+          <span>Engine, Airbyte, <strong>Sendoso</strong> & more</span>
+        </div>
+        <div class="pill">
+          <span class="pill-icon">🎯</span>
+          <span>RevOps · Demand Gen · <strong>GTM Eng</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHAT TO SHARE -->
+  <section>
+    <p class="section-eyebrow">What to cover</p>
+    <h2 class="section-title">Tell them what<br>actually changed.</h2>
+    <div class="cards">
+      <div class="card" style="animation-delay:.04s">
+        <div class="card-icon-ring">🧠</div>
+        <h3>Context Engine</h3>
+        <p>How has a living ICP changed the way your team builds campaigns, agents, and workflows?</p>
+      </div>
+      <div class="card" style="animation-delay:.09s">
+        <div class="card-icon-ring">✉️</div>
+        <h3>Messaging Quality</h3>
+        <p>Did context-aware personalization improve your reply rates, pipeline quality, or conversion?</p>
+      </div>
+      <div class="card" style="animation-delay:.14s">
+        <div class="card-icon-ring">⚡</div>
+        <h3>Speed to Value</h3>
+        <p>How fast did you go from onboarding to live campaigns? What would have taken weeks before?</p>
+      </div>
+      <div class="card" style="animation-delay:.19s">
+        <div class="card-icon-ring">🤝</div>
+        <h3>Team Alignment</h3>
+        <p>Did Octave help marketing, sales, and RevOps stay aligned on messaging and ICP?</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <p class="section-eyebrow">What others are saying</p>
+    <h2 class="section-title">From teams like yours.</h2>
+    <div class="testimonials">
+      <div class="tcard" style="animation-delay:.04s">
+        <p class="tcard-text">Octave is the first agentic platform that may truly save us headcount. Its ability to understand our product and market, paired with actionable suggestions, makes it the missing link between GTM strategy and execution.</p>
+        <div class="tcard-author">
+          <div class="avatar">GT</div>
+          <div>
+            <div class="author-name">GTM Leader</div>
+            <div class="author-role">Enterprise SaaS</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" style="animation-delay:.09s">
+        <p class="tcard-text">Octave has saved me countless weeks of manual research. I can tune messaging to exactly what matters most to my audiences in minutes — what used to take 40+ hours and a full PMM team.</p>
+        <div class="tcard-author">
+          <div class="avatar">PM</div>
+          <div>
+            <div class="author-name">Product Marketing</div>
+            <div class="author-role">Series B SaaS</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" style="animation-delay:.14s">
+        <p class="tcard-text">We've tried a lot of AI tools, but Octave is the first one that actually works the way our sales team needs. It understands real personas, real pain points. It's become core to our modern GTM stack.</p>
+        <div class="tcard-author">
+          <div class="avatar">SE</div>
+          <div>
+            <div class="author-name">Sales Engineering</div>
+            <div class="author-role">Mid-Market Tech</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard" style="animation-delay:.19s">
+        <p class="tcard-text">When we need help, the Octave team is there — outside normal hours, urgent features. They take you seriously, never brush you off with "we'll put it on the roadmap." That's rare, and it's why we're all in.</p>
+        <div class="tcard-author">
+          <div class="avatar">RO</div>
+          <div>
+            <div class="author-name">RevOps Lead</div>
+            <div class="author-role">Growth-stage Startup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <div class="cta-card">
+      <div class="cta-card-glow"></div>
+      <h2>Ready to share<br>your story?</h2>
+      <p>Your honest review helps other GTM teams find the context engine they need — and helps us keep building the product you deserve.</p>
+      <a href="https://www.g2.com/contributor/normal-review-landing-page-57f4c396-f8a3-4be8-a43f-155fb1b298e3"
+         target="_blank" rel="noopener" class="btn-primary">
+        Write My G2 Review
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <p>
+      © 2026 <a href="https://www.octavehq.com" target="_blank">Octave</a>
+      &nbsp;·&nbsp;
+      Non-incentivized review program — we ask only for your honest experience.
+      &nbsp;·&nbsp;
+      <a href="https://www.octavehq.com" target="_blank">octavehq.com</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
